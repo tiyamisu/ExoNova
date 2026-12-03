@@ -1,0 +1,73 @@
+{
+  "features": [
+    "pl_rade",
+    "pl_bmasse",
+    "pl_eqt"
+  ],
+  "algorithm": "K-Means",
+  "random_state": 42,
+  "n_init": 20,
+  "rows_read": 6451,
+  "rows_clustered": 6447,
+  "rows_excluded_all_features_missing": 4,
+  "feature_missing_values_before_imputation": {
+    "pl_rade": 46,
+    "pl_bmasse": 26,
+    "pl_eqt": 536
+  },
+  "imputed_feature_values": 608,
+  "silhouette_sample_size": 2000,
+  "candidate_results": [
+    {
+      "k": 2,
+      "inertia": 12309.78292777279,
+      "silhouette_score": 0.5157885108552148,
+      "actual_cluster_count": 2
+    },
+    {
+      "k": 3,
+      "inertia": 8781.174267765153,
+      "silhouette_score": 0.5242871697597473,
+      "actual_cluster_count": 3
+    },
+    {
+      "k": 4,
+      "inertia": 6494.572531998028,
+      "silhouette_score": 0.5327832933231708,
+      "actual_cluster_count": 4
+    },
+    {
+      "k": 5,
+      "inertia": 5018.420242788876,
+      "silhouette_score": 0.4733306427222891,
+      "actual_cluster_count": 5
+    },
+    {
+      "k": 6,
+      "inertia": 4304.738410341308,
+      "silhouette_score": 0.47608808520535423,
+      "actual_cluster_count": 6
+    },
+    {
+      "k": 7,
+      "inertia": 3793.830945238734,
+      "silhouette_score": 0.42760811831560547,
+      "actual_cluster_count": 7
+    },
+    {
+      "k": 8,
+      "inertia": 3410.4066760604956,
+      "silhouette_score": 0.4177658150383636,
+      "actual_cluster_count": 8
+    }
+  ],
+  "selected_k": 4,
+  "selected_inertia": 6494.572531998028,
+  "selected_silhouette_score": 0.5327832933231708,
+  "pca_explained_variance_ratio": [
+    0.48021338421194454,
+    0.3384920931033301
+  ],
+  "selection_rule": "Highest silhouette score among evaluated candidate K values; inertia/elbow is also reported for interpretation.",
+  "scientific_interpretation_limit": "Clusters are exploratory groups in the selected recorded features; they do not establish planet types, habitability, or life."
+}

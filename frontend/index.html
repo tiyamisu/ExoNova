@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d1b">
+    <meta name="description"
+          content="Explore NASA exoplanet data through interactive visualizations, scientific statistics, and K-Means machine learning.">
+
+    <title>ExoNova | Exoplanet Intelligence Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Premium ExoNova interface.
+           These styles supplement your existing style.css. */
+
+        :root {
+            --exo-bg: #080d1b;
+            --exo-panel: #10182a;
+            --exo-panel-light: #141f35;
+            --exo-border: rgba(148, 163, 184, 0.16);
+            --exo-text: #edf3ff;
+            --exo-muted: #91a1bd;
+            --exo-purple: #8b7cff;
+            --exo-cyan: #4de2ed;
+            --exo-green: #5ee0b0;
+        }
+
+        body {
+            color: var(--exo-text);
+            background:
+                radial-gradient(ellipse at 12% 8%, rgba(74, 66, 180, .16), transparent 33%),
+                radial-gradient(ellipse at 92% 35%, rgba(22, 137, 180, .09), transparent 30%),
+                var(--exo-bg);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .site-header {
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+            text-align: left;
+            color: var(--exo-text);
+            background:
+                radial-gradient(ellipse at 78% 35%, rgba(104, 82, 255, .22), transparent 35%),
+                linear-gradient(125deg, #080d1b, #111a35 58%, #101a31);
+            border-bottom: 1px solid var(--exo-border);
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            top: -190px;
+            right: 8%;
+            border: 1px solid rgba(139, 124, 255, .19);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 35px rgba(139, 124, 255, .035),
+                0 0 0 75px rgba(139, 124, 255, .025);
+            pointer-events: none;
+        }
+
+        .topbar {
+            max-width: 1500px;
+            margin: auto;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.6px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: white;
+            background: linear-gradient(135deg, #7465ff, #35c9e6);
+            box-shadow: 0 0 28px rgba(116,101,255,.25);
+            font-size: 21px;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 1px;
+            color: var(--exo-muted);
+            font-family: "DM Mono", monospace;
+            font-size: 9px;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid rgba(94,224,176,.2);
+            border-radius: 100px;
+            background: rgba(94,224,176,.06);
+            color: #8af0c8;
+            font-family: "DM Mono", monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--exo-green);
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(94,224,176,.8);
+            animation: exoPulse 2s infinite;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            max-width: 1500px;
+            min-height: 335px;
+            margin: auto;
+            padding: 55px 32px 60px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr);
+            align-items: center;
+            gap: 30px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--exo-cyan);
+            font-family: "DM Mono", monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: var(--exo-cyan);
+        }
+
+        .hero h1 {
+            max-width: 780px;
+            margin: 0;
+            color: white;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(37px, 5.4vw, 68px);
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: -2.7px;
+        }
+
+        .hero h1 span {
+            color: transparent;
+            background: linear-gradient(100deg, #9b91ff, #54e2ef);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-description {
+            max-width: 630px;
+            margin: 21px 0 25px;
+            color: #a8b5ce;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .hero-tag {
+            padding: 7px 11px;
+            border: 1px solid rgba(148,163,184,.18);
+            border-radius: 7px;
+            background: rgba(255,255,255,.035);
+            color: #c4d0e7;
+            font-family: "DM Mono", monospace;
+            font-size: 10px;
+        }
+
+        .planet-art {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 240px;
+        }
+
+        .orbit {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(139,124,255,.25);
+            border-radius: 50%;
+            transform: rotate(-25deg) scaleY(.43);
+        }
+
+        .orbit-two {
+            width: 280px;
+            height: 280px;
+            border-color: rgba(77,226,237,.16);
+            transform: rotate(32deg) scaleY(.43);
+        }
+
+        .planet-sphere {
+            position: relative;
+            width: 138px;
+            height: 138px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 30% 25%, rgba(255,255,255,.95), transparent 5%),
+                radial-gradient(circle at 35% 30%, #9a91ff 0%, #6356d8 24%, #34347f 57%, #10172f 78%);
+            box-shadow:
+                inset -22px -15px 35px rgba(0,0,0,.58),
+                inset 8px 8px 22px rgba(255,255,255,.2),
+                0 0 45px rgba(110,94,255,.28),
+                0 0 100px rgba(110,94,255,.1);
+            animation: exoFloat 7s ease-in-out infinite;
+        }
+
+        .planet-sphere::after {
+            content: "";
+            position: absolute;
+            inset: 28px -17px;
+            border: 2px solid rgba(100,226,237,.5);
+            border-radius: 50%;
+            transform: rotate(-24deg) scaleY(.4);
+        }
+
+        .planet-label {
+            position: absolute;
+            right: 2%;
+            bottom: 17px;
+            padding: 10px 13px;
+            border: 1px solid var(--exo-border);
+            border-radius: 9px;
+            background: rgba(8,13,27,.8);
+            color: #b9c6de;
+            font-family: "DM Mono", monospace;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .planet-label strong {
+            display: block;
+            color: var(--exo-cyan);
+            font-size: 12px;
+        }
+
+        main {
+            width: min(100% - 64px, 1450px);
+            margin: 35px auto 55px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin: 38px 0 19px;
+        }
+
+        .section-kicker {
+            margin-bottom: 6px;
+            color: var(--exo-purple);
+            font-family: "DM Mono", monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            color: #f0f4ff;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(22px, 3vw, 29px);
+            letter-spacing: -.8px;
+        }
+
+        .section-heading p {
+            margin: 5px 0 0;
+            color: var(--exo-muted);
+            font-size: 13px;
+        }
+
+        .section-index {
+            color: #596987;
+            font-family: "DM Mono", monospace;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .summary-grid {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 0;
+        }
+
+        .card,
+        .chart-card,
+        .planet-explorer,
+        .insight-card {
+            color: var(--exo-text);
+            background: linear-gradient(145deg, rgba(20,31,53,.98), rgba(13,22,40,.98));
+            border: 1px solid var(--exo-border);
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.12);
+        }
+
+        .card {
+            align-items: flex-start;
+            text-align: left;
+            min-height: 157px;
+            padding: 22px 20px;
+        }
+
+        .card::before {
+            height: 2px;
+            opacity: .8;
+        }
+
+        .card h3 {
+            color: #9baac4;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .value {
+            color: #f3f6ff;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(25px, 2.3vw, 34px);
+            letter-spacing: -1px;
+        }
+
+        .card span {
+            color: #7486a6;
+            font-size: 11px;
+        }
+
+        .chart-grid {
+            gap: 17px;
+        }
+
+        .chart-card {
+            min-height: 335px;
+            padding: 24px;
+        }
+
+        .chart-card h2 {
+            color: #eff4ff;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            letter-spacing: -.3px;
+        }
+
+        .chart-card p {
+            color: #8595b1;
+            font-size: 12px;
+        }
+
+        .chart-card canvas {
+            max-height: 300px;
+        }
+
+        .chart-grid > .chart-card:nth-child(3) {
+            min-height: 350px;
+        }
+
+        .chart-grid > .chart-card:nth-child(3) canvas {
+            max-height: 310px;
+        }
+
+        .status {
+            color: #8b9bb8;
+            font-family: "DM Mono", monospace;
+            font-size: 11px;
+        }
+
+        .planet-explorer {
+            margin-top: 0;
+            padding: 27px;
+        }
+
+        .planet-explorer h2 {
+            color: #f1f5ff;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .planet-explorer > p {
+            color: #8b9bb8;
+        }
+
+        .search-controls input,
+        .search-controls select {
+            color: #edf3ff;
+            background: #0b1324;
+            border-color: #293650;
+        }
+
+        .search-controls input::placeholder {
+            color: #657693;
+        }
+
+        .search-controls input:focus,
+        .search-controls select:focus {
+            border-color: var(--exo-purple);
+            box-shadow: 0 0 0 3px rgba(139,124,255,.13);
+            background: #0b1324;
+        }
+
+        .search-controls select option {
+            color: #edf3ff;
+            background: #10182a;
+        }
+
+        button {
+            background: linear-gradient(135deg, #7667f8, #5748d9);
+        }
+
+        button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #8c7fff, #6555ed);
+        }
+
+        button:disabled {
+            color: #75839c;
+            background: #202b40;
+            border-color: #293650;
+        }
+
+        .secondary-button {
+            color: #d0d9eb;
+            background: #202b40;
+            border-color: #293650;
+        }
+
+        .secondary-button:hover:not(:disabled) {
+            color: white;
+            background: #2b3851;
+            border-color: #3b4b69;
+        }
+
+        .table-container {
+            background: #0b1324;
+            border-color: #26334b;
+        }
+
+        table {
+            min-width: 1050px;
+        }
+
+        th {
+            color: #aebce0;
+            background: #17233a;
+            border-bottom-color: #2b3954;
+        }
+
+        td {
+            color: #b7c4da;
+            border-bottom-color: rgba(148,163,184,.09);
+        }
+
+        td:first-child {
+            color: #eff4ff;
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(255,255,255,.018);
+        }
+
+        tbody tr:hover {
+            background: rgba(116,103,248,.09);
+        }
+
+        #tableStatus,
+        #pageInfo {
+            color: #8b9bb8;
+        }
+
+        #downloadButton {
+            background: linear-gradient(135deg, #138f87, #0b716f);
+        }
+
+        #downloadButton:hover:not(:disabled) {
+            background: linear-gradient(135deg, #18a79b, #0c8580);
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .insight-card {
+            padding: 20px;
+        }
+
+        .insight-number {
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(139,124,255,.25);
+            border-radius: 9px;
+            background: rgba(139,124,255,.1);
+            color: #b4aaff;
+            font-family: "DM Mono", monospace;
+            font-size: 12px;
+        }
+
+        .insight-card h3 {
+            margin: 0 0 9px;
+            color: #e8eeff;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+        }
+
+        .insight-card p {
+            margin: 0;
+            color: #8b9bb8;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .insight-stat {
+            display: block;
+            margin-top: 15px;
+            color: var(--exo-cyan);
+            font-family: "DM Mono", monospace;
+            font-size: 11px;
+        }
+
+        .evaluation-summary {
+            margin: 0 0 16px;
+            padding: 14px 17px;
+            border: 1px solid var(--exo-border);
+            border-radius: 12px;
+            background: rgba(16,24,42,.76);
+            color: #b7c4da;
+            font-family: "DM Mono", monospace;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .profile-table-wrap {
+            overflow-x: auto;
+            margin-top: 17px;
+            border: 1px solid var(--exo-border);
+            border-radius: 12px;
+            background: rgba(11,19,36,.82);
+        }
+
+        .profile-table {
+            width: 100%;
+            min-width: 860px;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .profile-table th,
+        .profile-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(148,163,184,.1);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .profile-table th {
+            color: #aebce0;
+            background: #17233a;
+            font-size: 10px;
+            letter-spacing: .35px;
+        }
+
+        .profile-table td {
+            color: #b7c4da;
+        }
+
+        .profile-table th:first-child,
+        .profile-table td:first-child {
+            text-align: left;
+        }
+
+        .profile-table-wrap > p {
+            margin: 0;
+            padding: 15px;
+            color: #8b9bb8;
+            font-size: 12px;
+        }
+
+        .methodology-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 18px;
+        }
+
+        .method-box {
+            padding: 24px;
+            border: 1px solid var(--exo-border);
+            border-radius: 15px;
+            background: rgba(16,24,42,.76);
+        }
+
+        .method-box h3 {
+            margin: 0 0 10px;
+            color: #eaf0ff;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 16px;
+        }
+
+        .method-box p {
+            margin: 0;
+            color: #8b9bb8;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 27px 20px;
+            color: #8595b1;
+            background: #070b16;
+            border-top: 1px solid var(--exo-border);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: #a99fff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--exo-cyan);
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-brand {
+            color: #e7edff;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+        }
+
+        @keyframes exoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes exoPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .45; }
+        }
+
+        @media (max-width: 1100px) {
+            .summary-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .insight-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .topbar {
+                padding: 16px 20px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 42px 22px;
+            }
+
+            .planet-art {
+                min-height: 220px;
+            }
+
+            main {
+                width: calc(100% - 28px);
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-grid > .chart-card:nth-child(3) {
+                grid-column: auto;
+            }
+
+            .methodology-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .live-pill {
+                font-size: 8px;
+                padding: 7px 8px;
+            }
+
+            .brand {
+                font-size: 17px;
+            }
+
+            .brand-mark {
+                width: 34px;
+                height: 34px;
+            }
+
+            .summary-grid {
+                gap: 10px;
+            }
+
+            .card {
+                padding: 17px 12px;
+            }
+
+            .value {
+                font-size: 25px;
+            }
+
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-index {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">✦</div>
+            <div>
+                EXONOVA
+                <small>EXOPLANET INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="site-nav" aria-label="Main navigation">
+                <a href="#/overview" data-route="overview">Overview</a>
+                <a href="#/kdd-path" data-route="kdd-path">KDD path</a>
+                <a href="#/dataset-lab" data-route="dataset-lab">Dataset lab</a>
+                <a href="#/discovery" data-route="discovery">Discovery</a>
+                <a href="#/context" data-route="context">Context</a>
+                <a href="#/explorer" data-route="explorer">Explorer</a>
+            </div>
+            <div class="live-pill">
+                <span class="live-dot"></span>
+                DATA EXPLORER
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div>
+            <div class="eyebrow">Knowledge Discovery in Databases</div>
+
+            <h1>
+                Discover worlds<br>
+                <span>beyond our own.</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore an archive-attributed exoplanet snapshot through
+                interactive scientific visualizations and reproducible
+                clustering. Trace how catalog measurements become patterns
+                that merit further investigation.
+            </p>
+
+            <div class="hero-tags">
+                <span class="hero-tag">ARCHIVE-ATTRIBUTED DATA</span>
+                <span class="hero-tag">EXPLORATORY ANALYSIS</span>
+                <span class="hero-tag">K-MEANS ML</span>
+            </div>
+            <div class="hero-actions">
+                <a class="hero-cta hero-cta-primary" href="#explorer">Explore the catalog <span aria-hidden="true">↗</span></a>
+                <a class="hero-cta" href="#kddJourney">Follow the KDD workflow <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+
+        <div class="planet-art" aria-label="Decorative illustration of an exoplanet">
+            <div class="orbit"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="planet-sphere"></div>
+
+            <div class="planet-label">
+                EXPLORATION MODE
+                <strong>DEEP SPACE / 001</strong>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- OVERVIEW -->
+    <section id="overview" aria-labelledby="overviewTitle">
+        <div class="section-heading">
+            <div>
+                <div class="section-kicker">01 / Mission overview</div>
+                <h2 id="overviewTitle">The universe, in numbers.</h2>
+                <p>Key measurements from the processed exoplanet dataset.</p>
+            </div>
+            <span class="section-index">LIVE API DATA</span>
+        </div>
+
+        <div class="summary-grid">
+            <article class="card">
+                <h3>Catalog records</h3>
+                <div class="value" id="totalPlanets">—</div>
+                <span>Records in dataset</span>
+            </article>
+
+            <article class="card">
+                <h3>Discovery methods</h3>
+                <div class="value" id="discoveryMethods">—</div>
+                <span>Methods represented</span>
+            </article>
+
+            <article class="card">
+                <h3>Average radius</h3>
+                <div class="value" id="averageRadius">—</div>
+                <span>Earth radii</span>
+            </article>
+
+            <article class="card">
+                <h3>Mean mass parameter</h3>
+                <div class="value" id="averageMass">—</div>
+                <span>Earth masses</span>
+            </article>
+
+            <article class="card">
+                <h3>Mean equilibrium temperature</h3>
+                <div class="value" id="averageTemperature">—</div>
+                <span>Kelvin</span>
+            </article>
+        </div>
+
+        <p id="dashboardStatus" class="status" role="status" aria-live="polite">
+            Establishing connection to the exoplanet data API...
+        </p>
+    </section>
+
+    <section id="kddJourney" aria-labelledby="kddJourneyTitle" class="kdd-section">
+        <div class="section-heading">
+            <div>
+                <div class="section-kicker">KDD / From catalog to evidence</div>
+                <h2 id="kddJourneyTitle">Seven steps. One traceable analysis.</h2>
+                <p>Each result connects back to data selection, transformations, and an evaluation rule.</p>
+            </div>
+            <span class="section-index">KNOWLEDGE DISCOVERY</span>
+        </div>
+        <ol class="kdd-flow">
+            <li><span>01</span><strong>Selection</strong><p id="kddSelection">Selected attributes from the supplied source.</p></li>
+            <li><span>02</span><strong>Cleaning</strong><p id="kddCleaning">Audit missing, duplicate, and invalid values.</p></li>
+            <li><span>03</span><strong>Integration</strong><p>One snapshot; no cross-source join.</p></li>
+            <li><span>04</span><strong>Transformation</strong><p id="kddTransform">Model-only imputation and scaling.</p></li>
+            <li><span>05</span><strong>Mining</strong><p>Explore similar measured properties with K-Means.</p></li>
+            <li><span>06</span><strong>Evaluation</strong><p id="kddEvaluation">Compare candidates with internal metrics.</p></li>
+            <li><span>07</span><strong>Presentation</strong><p>Profiles, charts, correlation, and record exploration.</p></li>
+        </ol>
+        <div class="stage-detail-panel" id="kddStageDetail" aria-live="polite">
+            <span class="section-kicker">SELECT A STAGE</span>
+            <h3>Follow the data from source to insight</h3>
+            <p>Choose a stage above to see its purpose, project operation, inputs, and output.</p>
+        </div>
+    </section>
+
+    <!-- DATASET LAB -->
+    <section id="dataset" aria-labelledby="datasetTitle">
+        <div class="section-heading">
+            <div>
+                <div class="section-kicker">02 / KDD data preparation</div>
+                <h2 id="datasetTitle">See what went into the analysis.</h2>
+                <p>Measured data quality and preprocessing actions from the saved pipeline audit.</p>
+            </div>
+            <span class="section-index">TRACEABLE INPUTS</span>
+        </div>
+        <p id="datasetStatus" class="status" role="status" aria-live="polite">Loading dataset audit…</p>
+        <div class="summary-grid audit-summary" id="datasetSummary"></div>
+        <div class="chart-card audit-table-wrap">
+            <h2>Selected field coverage</h2>
+            <p>Counts are from the supplied snapshot. A blank value is missing, not zero.</p>
+            <div class="table-container"><table>
+                <thead><tr><th>Field</th><th>Inferred type</th><th>Missing</th><th>Role in K-Means</th></tr></thead>
+                <tbody id="datasetFieldRows"><tr><td colspan="4">Preparing schema…</td></tr></tbody>
+            </table></div>
+        </div>
+        <p class="provenance-note">The local project attributes this snapshot to the NASA Exoplanet Archive. Its exact table, query, and retrieval date are not recorded in the supplied files. Matched column definitions use the <a href="https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html" target="_blank" rel="noopener noreferrer">Archive field reference</a>; this is not evidence of the exact historical query.</p>
+        <p class="provenance-note">Raw snapshot SHA-256: <code id="datasetFingerprint">Loading fingerprint…</code></p>
+
+        <div class="dataset-tools-panel">
+            <div class="section-heading compact-heading">
+                <div><div class="section-kicker">703 SOURCE ATTRIBUTES</div><h2>Data dictionary</h2><p>Search the original field names, local definitions, types, units and measured missingness.</p></div>
+                <span class="section-index" id="dictionaryCount">Loading schema…</span>
+            </div>
+            <div class="data-quality-layout"><article class="chart-card missing-chart-card"><h2>Most incomplete source fields</h2><p>Top fields ranked by actual blank cells in the supplied 6,451-record snapshot.</p><canvas id="missingChart" role="img" aria-label="Bar chart of source attributes with the most missing values"></canvas></article><article class="schema-types-card"><h2>Source data types</h2><p>Inferred by pandas from the original CSV.</p><div id="schemaTypeSummary" class="schema-type-summary">Loading schema…</div></article></div>
+            <label class="dictionary-search">Find an attribute<input id="dictionarySearch" type="search" placeholder="Search field name or meaning"></label>
+            <div class="table-container dictionary-table-wrap"><table class="dictionary-table">
+                <thead><tr><th>Source field</th><th>Human label</th><th>Meaning / documentation</th><th>Type</th><th>Unit</th><th>Example</th><th>Missing</th><th>Analysis use</th></tr></thead>
+                <tbody id="dictionaryRows"><tr><td colspan="8">Loading source schema…</td></tr></tbody>
+            </table></div>
+            <div class="pagination"><button id="dictionaryPrev" class="secondary-button" type="button">← Previous</button><span id="dictionaryPage" aria-live="polite">Page 1</span><button id="dictionaryNext" type="button">Next →</button></div>
+            <p class="provenance-note">Descriptions and units are provided where matched project field documentation exists. For other source fields, the supplied bundle does not include a verified definition or unit, so the dictionary marks them as undocumented rather than guessing.</p>
+        </div>
+
+        <div class="dataset-tools-panel">
+            <div class="section-heading compact-heading"><div><div class="section-kicker">CLEANED EXTRACT</div><h2>Inspect actual records</h2><p>Preview the 13 fields selected for this analysis, including blank values.</p></div></div>
+            <div class="preview-controls"><label>Search records<input id="previewSearch" type="search" placeholder="Planet name or identifier"></label><label>Sort by<select id="previewSort"><option value="pl_name">Planet name</option><option value="disc_year">Discovery year</option><option value="pl_rade">Planet radius</option><option value="pl_bmasse">Mass parameter</option><option value="pl_orbper">Orbital period</option></select></label><label>Order<select id="previewOrder"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label><button id="previewSearchButton" type="button">Apply</button></div>
+            <p id="previewStatus" class="status" role="status" aria-live="polite">Loading sample records…</p>
+            <div class="table-container"><table><thead id="previewHead"></thead><tbody id="previewRows"><tr><td>Loading…</td></tr></tbody></table></div>
+            <div class="pagination"><button id="previewPrev" class="secondary-button" type="button">← Previous</button><span id="previewPage" aria-live="polite">Page 1</span><button id="previewNext" type="button">Next →</button><button id="previewDownload" class="secondary-button" type="button">Download filtered extract CSV</button></div>
+        </div>
+    </section>
+
+    <!-- VISUAL ANALYTICS -->
+    <section id="analytics" aria-labelledby="analyticsTitle">
+        <div class="section-heading">
+            <div>
+                <div class="section-kicker">03 / Visual analytics</div>
+                <h2 id="analyticsTitle">Read the cosmic patterns.</h2>
+                <p>Explore discovery trends, planet sizes, and machine-learning clusters.</p>
+            </div>
+            <span class="section-index">01 — 03</span>
+        </div>
+
+        <div class="chart-grid">
+            <article class="chart-card">
+                <h2>Discovery methods</h2>
+                <p>Which techniques have revealed the most planets?</p>
+                <canvas id="discoveryChart"
+                        role="img"
+                        aria-label="Bar chart showing exoplanet counts by discovery method"></canvas>
+            </article>
+
+            <article class="chart-card">
+                <h2>Planet radius distribution</h2>
+                <p>Observed radii through the 99th percentile; the upper tail is excluded from this view.</p>
+                <canvas id="radiusChart"
+                        role="img"
+                        aria-label="Chart showing the distribution of exoplanet radii"></canvas>
+            </article>
+
+            <article class="chart-card">
+                <h2>Data-driven planetary groups</h2>
+                <p>Compare the number of planets assigned to each evaluated K-Means group.</p>
+                <canvas id="clusterChart"
+                        role="img"
+                        aria-label="Bar chart showing the number of planets in K-Means clusters"></canvas>
+            </article>
+        </div>
+        <div class="chart-guide"><strong>Pearson correlation</strong><span>Values near +1 show positive linear movement; values near −1 show negative linear movement; values near 0 show little linear association in the observed pairs. Pair counts vary, and correlation does not imply causation.</span></div>
+        <div class="chart-grid">
+            <article class="chart-card correlation-card">
+                <h2>How recorded properties move together</h2>
+                <p>Pearson correlation on pairwise observed values. Sample counts vary; correlation does not imply causation.</p>
+                <p id="correlationStatus" class="status" role="status" aria-live="polite">Calculating pairwise relationships…</p>
+                <div id="correlationFindings" class="correlation-findings" aria-live="polite"></div>
+                <button id="downloadCorrelation" class="secondary-button" type="button">Download correlation matrix CSV</button>
+                <div id="correlationHeatmap" class="heatmap-wrap"></div>
+            </article>
+        </div>
+
+        <div class="chart-grid analysis-chart-grid">
+            <article class="chart-card">
+                <h2>Choosing the number of groups</h2>
+                <p>Inertia (elbow) and silhouette scores for evaluated candidate K values.</p>
+                <canvas id="evaluationChart"
+                        role="img"
+                        aria-label="Line chart showing K-Means inertia and silhouette scores for candidate cluster counts"></canvas>
+            </article>
+
+            <article class="chart-card">
+                <h2>Two-dimensional PCA view</h2>
+                <p>Each point is a planet projected from the standardized clustering features.</p>
+                <canvas id="pcaChart"
+                        role="img"
+                        aria-label="Scatter plot of exoplanet clusters projected onto two PCA components"></canvas>
+            </article>
+        </div>
+    </section>
+
+    <section id="context" aria-labelledby="contextTitle">
+        <div class="section-heading">
+            <div>
+                <div class="section-kicker">04 / Research context</div>
+                <h2 id="contextTitle">Radiation context, not a habitability verdict.</h2>
+                <p>Recorded irradiation can guide research review; it does not establish habitability.</p>
+            </div>
+            <span class="section-index">EVIDENCE BOUNDARIES</span>
+        </div>
+        <div class="summary-grid" id="contextSummary"></div>
+        <div class="context-boundaries" aria-label="How to interpret the available context">
+            <div><span>01</span><strong>Insolation</strong><p>Recorded stellar flux relative to Earth.</p></div>
+            <b aria-hidden="true">→</b><div><span>02</span><strong>Habitable zone</strong><p>Requires orbital and stellar context; not classified here.</p></div>
+            <b aria-hidden="true">→</b><div><span>03</span><strong>Habitability</strong><p>Also depends on atmosphere and surface conditions.</p></div>
+            <b aria-hidden="true">→</b><div><span>04</span><strong>Evidence of life</strong><p>Not established by this catalogue snapshot.</p></div>
+        </div>
+        <p id="contextStatus" class="status" role="status" aria-live="polite">Loading recorded irradiation coverage…</p>
+        <div class="context-story-grid">
+            <article class="science-story"><span class="story-icon" aria-hidden="true">✦</span><span>01 / SCIENCE</span><h3>Worlds around other stars</h3><p>Exoplanets reveal the range of planetary systems beyond our own. Different discovery methods detect different signals and populations.</p></article>
+            <article class="science-story"><span class="story-icon" aria-hidden="true">◌</span><span>02 / DATA CHALLENGE</span><h3>Many measurements, many gaps</h3><p>Published values vary in precision and coverage. Patterns can reflect both astrophysics and how observations were collected.</p></article>
+            <article class="science-story contribution-story"><span class="story-icon" aria-hidden="true">⌁</span><span>03 / PROJECT CONTRIBUTION</span><h3>From catalog to inspectable patterns</h3><p>ExoNova makes cleaning visible, measures pairwise relationships, groups records with K-Means, and links patterns back to source records for review.</p></article>
+            <article class="science-story boundary-story"><span class="story-icon" aria-hidden="true">◇</span><span>04 / SCIENTIFIC LIMITATIONS</span><h3>Evidence sets the boundary</h3><p>This snapshot does not establish atmospheric composition, climate, surface conditions, habitability, or life. Clusters are exploratory and affected by missingness and observation bias.</p></article>
+        </div>
+        <div class="research-flow" aria-label="Research problem to project contribution"><span>Large catalog</span><b>→</b><span>Clean &amp; select</span><b>→</b><span>Evaluate patterns</span><b>→</b><span>Guide further review</span></div>
+    </section>
+
+    <!-- MACHINE LEARNING INSIGHTS -->
+    <section id="knowledge" aria-labelledby="insightsTitle">
+        <div class="section-heading">
+            <div>
+                <div class="section-kicker">05 / Machine learning</div>
+                <h2 id="insightsTitle">Computed groups. Different patterns.</h2>
+                <p>Observed property summaries for groups selected by the evaluation metrics.</p>
+            </div>
+            <span class="section-index">UNSUPERVISED LEARNING</span>
+        </div>
+
+        <p id="clusterEvaluationMetrics" class="evaluation-summary" role="status">
+            Loading candidate-K evaluation...
+        </p>
+
+        <div class="insight-grid" id="clusterInsights">
+        </div>
+
+        <div class="profile-table-wrap" id="clusterProfileTable"
+             aria-label="Cluster profile summary table">
+            <p>Cluster profiles will appear when analysis results are available.</p>
+        </div>
+
+        <div class="methodology-panel">
+            <article class="method-box">
+                <h3>How the clustering works</h3>
+                <p>
+                    K-Means groups records according to their similarity
+                    across planetary radius, mass, and equilibrium temperature.
+                    The numerical features are imputed where necessary and
+                    standardized before clustering. Candidate values of K are
+                    compared using inertia and silhouette score; the displayed
+                    selection is computed from the current dataset with a fixed
+                    random seed.
+                </p>
+            </article>
+
+            <article class="method-box">
+                <h3>How to interpret the results</h3>
+                <p>
+                    Cluster numbers are identifiers, not rankings or confirmed
+                    scientific categories. The groups depend on the selected
+                    features, missing-value treatment, and modelling settings.
+                    The results are exploratory and should not be treated as
+                    proof of a planet's composition or habitability.
+                </p>
+            </article>
+        </div>
+        <div class="method-box algorithm-steps"><div class="section-kicker">K-MEANS / ITERATION</div><h3>How a grouping is built</h3><div class="algorithm-flow"><article><b>01</b><strong>Select</strong><p>Radius, mass parameter and equilibrium temperature.</p></article><article><b>02</b><strong>Prepare</strong><p>Median-impute feature gaps, then standardize so differing units do not dominate distance.</p></article><article><b>03</b><strong>Initialize</strong><p>Start centroids with K-Means++ and a fixed seed.</p></article><article><b>04</b><strong>Assign</strong><p>Place each record with its nearest centroid in standardized feature space.</p></article><article><b>05</b><strong>Update</strong><p>Recalculate each centroid from its assigned records, repeating until convergence.</p></article><article><b>06</b><strong>Evaluate</strong><p>Compare K values with inertia and sampled silhouette; these are internal, unsupervised measures.</p></article></div><p class="provenance-note">Terms: a centroid is a cluster's mean point; standardization centers and scales each feature; PCA projects the scaled features onto directions that retain as much variance as possible.</p></div>
+        <div class="analysis-controls"><label>Run a cluster count<select id="clusterK"><option value="2">K = 2</option><option value="3">K = 3</option><option value="4" selected>K = 4</option><option value="5">K = 5</option><option value="6">K = 6</option><option value="7">K = 7</option><option value="8">K = 8</option></select></label><button id="runClustering" type="button">Run K-Means</button><span id="clusterRunStatus" role="status" aria-live="polite">Current view uses the saved reproducible analysis.</span></div>
+        <p id="pcaExplanation" class="provenance-note">PCA reduces the three standardized model features to two coordinates for visualization. The two axes are combinations of inputs, not physical measurements; a 2D plot necessarily omits some variation.</p>
+    </section>
+
+    <!-- PLANET EXPLORER -->
+    <section id="explorer" aria-labelledby="explorerTitle">
+        <div class="section-heading">
+            <div>
+                <div class="section-kicker">06 / Planet database</div>
+                <h2 id="explorerTitle">Find your next world.</h2>
+                <p>Search, filter, and explore individual exoplanet records.</p>
+            </div>
+            <span class="section-index">INTERACTIVE EXPLORER</span>
+        </div>
+
+        <div class="planet-explorer">
+            <div class="search-controls">
+                <div class="search-primary"><label for="planetSearch">Planet name or identifier</label><div class="search-line"><input type="search" id="planetSearch" list="planetSuggestions" placeholder="Enter a planet name or identifier…" aria-label="Search planets by name"><datalist id="planetSuggestions"></datalist><button id="searchButton" type="button">Search</button><button id="resetButton" class="secondary-button" type="button">Reset</button></div></div>
+                <fieldset class="filter-group essential-filter-group"><legend>Quick filters · optional bounds</legend>
+                    <div class="range-pair"><span>Radius <small>Earth radii</small></span><div><input id="minRadius" type="number" min="0" step="any" aria-label="Minimum planet radius in Earth radii" placeholder="Min"><i>to</i><input id="maxRadius" type="number" min="0" step="any" aria-label="Maximum planet radius in Earth radii" placeholder="Max"></div></div>
+                    <div class="range-pair"><span>Mass <small>Earth masses</small></span><div><input id="minMass" type="number" min="0" step="any" aria-label="Minimum planet mass parameter in Earth masses" placeholder="Min"><i>to</i><input id="maxMass" type="number" min="0" step="any" aria-label="Maximum planet mass parameter in Earth masses" placeholder="Max"></div></div>
+                    <div class="range-pair"><span>Orbital period <small>days</small></span><div><input id="minPeriod" type="number" min="0" step="any" aria-label="Minimum orbital period in days" placeholder="Min"><i>to</i><input id="maxPeriod" type="number" min="0" step="any" aria-label="Maximum orbital period in days" placeholder="Max"></div></div>
+                    <div class="range-pair"><span>Equilibrium temperature <small>K</small></span><div><input id="minTemperature" type="number" min="0" step="any" aria-label="Minimum equilibrium temperature in Kelvin" placeholder="Min"><i>to</i><input id="maxTemperature" type="number" min="0" step="any" aria-label="Maximum equilibrium temperature in Kelvin" placeholder="Max"></div></div>
+                    <label class="method-filter">Discovery method<select id="methodFilter" aria-label="Filter by discovery method"><option value="">All discovery methods</option></select></label>
+                </fieldset>
+                <details class="result-sort"><summary>Sort results</summary><div><label>Sort by<select id="sortBy" aria-label="Sort planet records"><option value="pl_name">Planet name</option><option value="disc_year">Discovery year</option><option value="pl_rade">Radius</option><option value="pl_bmasse">Mass parameter</option><option value="pl_orbper">Orbital period</option><option value="pl_eqt">Equilibrium temperature</option></select></label><label>Order<select id="sortOrder" aria-label="Sort direction"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label></div></details>
+            </div>
+            <p id="searchFeedback" class="search-feedback" role="status" aria-live="polite"></p>
+
+            <p id="tableStatus" role="status" aria-live="polite">
+                Loading planet records...
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Compare</th><th>Planet name</th>
+                            <th>Discovery method</th>
+                            <th>Year</th>
+                            <th>Orbital period (days)</th>
+                            <th>Radius (Earth)</th>
+                            <th>Mass (Earth)</th>
+                            <th>Temperature (K)</th><th>Insolation (Earth flux)</th><th>Confirmation questioned</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="planetTableBody">
+                        <tr>
+                            <td colspan="7">Loading planetary data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="compareButton" class="secondary-button" type="button" disabled>Compare selected (0)</button>
+                <button id="previousPage"
+                        class="secondary-button"
+                        type="button"
+                        disabled>
+                    ← Previous
+                </button>
+
+                <span id="pageInfo" aria-live="polite">Page 1</span>
+
+                <button id="nextPage" type="button" disabled>
+                    Next →
+                </button>
+            </div>
+
+            <button id="downloadButton" type="button">
+                ↓ &nbsp; Download displayed planets as CSV
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<dialog id="planetDialog" class="planet-dialog" aria-labelledby="planetDialogTitle">
+    <button id="closePlanetDialog" class="dialog-close" type="button" aria-label="Close details">×</button>
+    <div id="planetDialogContent"></div>
+</dialog>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">EXONOVA · EXOPLANET INTELLIGENCE</div>
+            <div>Exploring distant worlds through data and discovery.</div>
+        </div>
+
+        <div>
+            Data source:
+            <a href="https://exoplanetarchive.ipac.caltech.edu/"
+               target="_blank"
+               rel="noopener noreferrer">
+                NASA Exoplanet Archive
+            </a>
+        </div>
+
+        <div>Knowledge Discovery in Databases · K-Means</div>
+    </div>
+</footer>
+
+<script src="pages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Local Python environments and generated runtime state
+.venv/
+.exonova-env/
+.exonova-processes.json
+venv/
+__pycache__/
+*.py[cod]
